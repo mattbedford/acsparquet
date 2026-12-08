@@ -6,6 +6,14 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: geolocation=(), camera=(), microphone=()
 
+# Keep the pages.dev copies (production and previews) out of search results,
+# so they never compete with acsparquet.com
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
 # Long-cache static assets (immutable, content rarely changes)
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
